@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ro'yxatdan o'tish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+
+  <div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+
+      <div class="card-header">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+        </div>
+        <h1>Ro'yxatdan o'ting</h1>
+        <p>Yangi hisob yarating</p>
+      </div>
+
+      <form method="POST" action="{% url 'register' %}" id="registerForm" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group">
+          <label for="username">Foydalanuvchi nomi</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="username" name="username" placeholder="username123" required autocomplete="off"/>
+          </div>
+          <span class="error-msg" id="usernameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" required autocomplete="off"/>
+          </div>
+          <span class="error-msg" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password1">Parol</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password1" name="password1" placeholder="••••••••" required/>
+            <button type="button" class="toggle-pass" data-target="password1">👁</button>
+          </div>
+          <div class="password-strength" id="strengthBar">
+            <div class="strength-fill" id="strengthFill"></div>
+          </div>
+          <span class="strength-label" id="strengthLabel"></span>
+          <span class="error-msg" id="password1Error"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password2">Parolni tasdiqlang</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password2" name="password2" placeholder="••••••••" required/>
+            <button type="button" class="toggle-pass" data-target="password2">👁</button>
+          </div>
+          <span class="error-msg" id="password2Error"></span>
+        </div>
+
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <a href="{% url 'login' %}" class="footer-link">
+            <span class="btn-text">Ro'yxatdan o'tish</span>
+            <span class="btn-icon">→</span>
+          </a>
+        </button>
+      </form>
+
+      <div class="card-footer">
+        <a href="{% url 'home' %}" class="footer-link">
+          <span>🏠</span> Bosh sahifa
+        </a>
+        <span class="divider">|</span>
+        <a href="{% url 'login' %}" class="footer-link">
+          <span>🔑</span> Kirish
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="{% static 'js/register.js' %}"></script>
+</body>
+</html>

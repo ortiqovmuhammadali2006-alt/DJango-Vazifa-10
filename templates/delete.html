@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> {{ title }} </title>
+</head>
+<body>
+
+    <form method="post" enctype="multipart/form-data">
+        {% if category %}
+        {% csrf_token %}
+
+            <h1>
+                <i>
+                    {{ category.brand }} ni o'chirmoqchimisiz
+                </i>
+            </h1>
+
+            <a href="{% url 'home' %}"> BACK </a>
+
+            <button type="submit">
+                DELETE
+            </button>
+
+        {% elif car %}
+        {% csrf_token %}
+
+            <h1>
+                <i>
+                    {{ car.model }} ni o'chirmoqchimisiz
+                </i>
+            </h1>
+
+            <a href="{% url 'car_detail' car.pk %}"> BACK </a>
+
+            <button type="submit">
+                DELETE
+            </button>
+
+            
+
+        {% endif %}
+
+    </form>
+    
+</body>
+</html>

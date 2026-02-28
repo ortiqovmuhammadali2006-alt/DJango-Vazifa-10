@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> {{ title }} </title>
+</head>
+<body>
+
+    <a href="{% url 'home' %}" style="text-decoration: none;">
+        <h1 style="text-align: center; color: blueviolet;box-shadow: 10px 20px 30px; border-radius: 20px 30px 20px 30px; border-color: blue; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Back to page</h1>
+    </a>
+
+        <div>
+            <div>
+                <ul>
+                    <li>Car Model: {{ car.model }} </li>
+                    <li>Car Price {{ car.price }} </li>
+                    <li>Car Color: {{ car.color }} </li>
+                    <li>Car Year {{ car.year }} </li>
+                    <li>Car category {{ car.category }} </li>
+                    {% if car.image %}
+                        <li> <img src="{{ car.image.url }}" width="300px"> </li>
+                    {% endif %}
+                </ul>
+                
+            </div>
+        </div>
+
+        <button type="submit"><a href="{% url 'update_car' car.pk %}"> UPDATE </a></button>
+        <button type="submit"><a href="{% url 'car_delete' car.pk %}"> DELETE </a></button>
+
+
+
+        
+    
+</body>
+</html>
