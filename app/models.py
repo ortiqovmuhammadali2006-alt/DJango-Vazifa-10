@@ -21,10 +21,10 @@ class Car(models.Model):
     price = models.DecimalField(max_digits=10,decimal_places=2)
     image = models.ImageField(upload_to='car/', blank=True, null=True)
     color = models.CharField(max_length=50)
-    year = models.DateField(default=timezone.now())
+    year = models.IntegerField(default=timezone.now().year)
     created_at = models.DateTimeField(auto_now_add=True)
     updated = models.DateField(auto_now=True)
-    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE) 
 
 
     def __str__(self):

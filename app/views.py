@@ -1,9 +1,11 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.http import HttpRequest
 from django.utils import timezone
+from django.contrib.auth.decorators import login_required
 
 from .models import Car, Category
 from .forms import CategoryForm, CarForm
+from .decotaters import permission_required
 
 def home(request: HttpRequest):
 
@@ -19,6 +21,7 @@ def home(request: HttpRequest):
 
 
 #=============================DETEAIL==================================
+@login_required
 def car_detail(request, pk):
     car = Car.objects.get(pk=pk)
 
@@ -33,13 +36,12 @@ def car_detail(request, pk):
 
 
 #=================================CREATE====================================
-
+@login_required
 def create_category(request: HttpRequest):
     if request.method == 'POST':
         form = CategoryForm(data=request.POST, files=request.FILES)
         if form.is_valid():
             form.save()
-            print(form)
             return redirect('home')
 
 
@@ -55,7 +57,7 @@ def create_category(request: HttpRequest):
 
     return render(request, 'category_form.html', context)
 
-
+@login_required
 def create_car(request: HttpRequest):
     if request.method == 'POST':
         form = CarForm(data=request.POST, files=request.FILES)
@@ -66,11 +68,12 @@ def create_car(request: HttpRequest):
     else:
         form = CarForm()
 
-    
+    categories = Category.objects.all()
 
     context = {
         'title': 'Create-Car',
         'form': form,
+        'categories': categories,
         'year': timezone.now().year
     }
 
@@ -78,14 +81,14 @@ def create_car(request: HttpRequest):
     return render(request,'car_form.html', context)
 
 #===================================UPDATE=====================================
-
+@permission_required()
 def update_category(request: HttpRequest, pk):
     category = Category.objects.get(pk=pk)
     if request.method == 'POST':
         form = CategoryForm(data=request.POST, files=request.FILES, instance=category)
         if form.is_valid():
             form.save()
-            # return redirect('detail')
+            return redirect('home')
 
     else:
         form = CategoryForm(instance=category)
@@ -97,7 +100,7 @@ def update_category(request: HttpRequest, pk):
 
     return render(request, 'category_form.html', context)
 
-
+@permission_required
 def update_car(request: HttpRequest, pk):
     car = get_object_or_404(Car, pk=pk)
     if request.method == 'POST':
@@ -109,16 +112,19 @@ def update_car(request: HttpRequest, pk):
     else:
         form = CarForm(instance=car)
 
+    categories = Category.objects.all()
+
     context = {
         'title': 'Update-Car',
-        'form': form
+        'form': form,
+        'categories': categories
     }
 
     return render(request, 'car_form.html', context)
 
 
 #============================DELETE========================================
-
+@permission_required
 def delete_category(request: HttpRequest, pk):
     category = Category.objects.get(pk=pk)
     if request.method == 'POST':
@@ -133,7 +139,7 @@ def delete_category(request: HttpRequest, pk):
 
     return render(request, 'delete.html', context)
 
-
+@permission_required()
 def delete_car(request: HttpRequest, pk):
     car = Car.objects.get(pk=pk)
     if request.method == 'POST':

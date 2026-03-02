@@ -1,54 +1,113 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> {{ title }} </title>
+    <title>{{ title }}</title>
+    <!-- Modern Typography: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
 </head>
+
 <body>
+    <!-- Background decorative elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
 
-    <div>
-        {% if not request.user.is_authenticated %}
+    <div class="page-container">
 
-            <rb><a href="{% url 'register' %}"><button> Sign Up </button></a></rb>
-            <rb><a href="{% url 'login' %}"><button> Log In </button></a></rb>
-
-        {% else %}
-
-            <rb><a href="{% url 'logout' %}"><button> Log Out </button></a></rb>
-
-        {% endif %}
-    </div>
-
-
-    <a href="{% url 'home' %}" style="text-decoration: none;"><h1><center> Auto-Service-Category | {{ user.username }} </center></h1></a>
-    <a href="{% url 'create_category' %}" style="text-decoration: none;"><h1><center> Add-Category </center></h1></a>
-
-    <a href="{% url 'home' %}" style="text-decoration: none;"><h1><center> Auto-Service-Car </center></h1></a>
-    <a href="{% url 'create_car' %}" style="text-decoration: none;"><h1><center> Add-Car </center></h1></a>
-
-    {% for car in cars %}
-    
-
-        <div>
-            <div>
-                <ul>
-                    <li>Car Model:<a href="{% url 'car_detail' car.pk %}" style="text-decoration: none;"> {{ car.model }} </a></li>
-                    <li>Car Price {{ car.price }} </li>
-                    <li>Car Year {{ car.year }} </li>
-                    <li>Car category {{ car.category }} </li>
-                    {% if car.image %}
-                        <li> <img src="{{ car.image.url }}" width="300px"> </li>
-                    {% endif %}
-                </ul>
-                
+        <!-- Navigation -->
+        <nav class="top-nav">
+            <div class="logo">
+                <a href="{% url 'home' %}">AutoService</a>
             </div>
+
+            <div class="nav-links">
+                {% if request.user.is_authenticated %}
+                <span class="nav-link" style="border: none; background: transparent; cursor: default;">
+                    Hush keldingiz, {{ user.username }}
+                </span>
+                <a href="{% url 'create_category' %}" class="nav-link">
+                    + Kategoriya qo'shish
+                </a>
+                <a href="{% url 'create_car' %}" class="nav-link">
+                    + Avtomobil qo'shish
+                </a>
+                <a href="{% url 'logout' %}" class="nav-link btn-logout">
+                    Chiqish
+                </a>
+                {% else %}
+                <a href="{% url 'login' %}" class="nav-link">Tizimga kirish</a>
+                <a href="{% url 'register' %}" class="nav-link btn-primary">Ro'yxatdan o'tish</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Premium Avtomobillar<br>To'plami</h1>
+            <p class="hero-subtitle">Eng yaxshi avtomobillarni toping yoki o'zingiznikini soting. Zamonaviy qulaylik va
+                yuqori sifat kafolati.</p>
+        </section>
+
+        <!-- Cars Grid -->
+        <div class="cars-grid">
+            {% for car in cars %}
+            <a href="{% url 'car_detail' car.pk %}" class="car-card">
+
+                <div class="card-image-wrapper">
+                    {% if car.category %}
+                    <div class="card-badge">{{ car.category.brand }}</div>
+                    {% endif %}
+
+                    {% if car.image %}
+                    <img src="{{ car.image.url }}" alt="{{ car.model }}" class="card-image">
+                    {% else %}
+                    <div class="card-placeholder">🚗</div>
+                    {% endif %}
+                </div>
+
+                <div class="card-content">
+                    <div class="card-header">
+                        <h2 class="card-title">{{ car.model }}</h2>
+                        <div class="card-price">
+                            <span class="card-price-currency">$</span>{{ car.price|floatformat:0 }}
+                        </div>
+                    </div>
+
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon">📅</span> {{ car.year }}
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">🎨</span> {{ car.color }}
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Batafsil ma'lumot</span>
+                        <div class="view-details">
+                            Ko'rish
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </a>
+            {% endfor %}
         </div>
 
-    {% endfor %}
-
-
-    
-    
+    </div>
 </body>
+
 </html>

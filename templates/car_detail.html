@@ -1,38 +1,155 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> {{ title }} </title>
+    <title>{{ car.model }} — Premium Detail</title>
+    <!-- Modern Typography: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/detail.css' %}">
 </head>
+
 <body>
 
-    <a href="{% url 'home' %}" style="text-decoration: none;">
-        <h1 style="text-align: center; color: blueviolet;box-shadow: 10px 20px 30px; border-radius: 20px 30px 20px 30px; border-color: blue; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Back to page</h1>
-    </a>
+    <!-- Background decorative elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
 
-        <div>
-            <div>
-                <ul>
-                    <li>Car Model: {{ car.model }} </li>
-                    <li>Car Price {{ car.price }} </li>
-                    <li>Car Color: {{ car.color }} </li>
-                    <li>Car Year {{ car.year }} </li>
-                    <li>Car category {{ car.category }} </li>
-                    {% if car.image %}
-                        <li> <img src="{{ car.image.url }}" width="300px"> </li>
-                    {% endif %}
-                </ul>
-                
+    <div class="page-container">
+
+        <!-- Navigation -->
+        <nav class="top-nav">
+            <a href="{% url 'home' %}" class="nav-link back-link">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5" />
+                    <path d="M12 19l-7-7 7-7" />
+                </svg>
+                <span>Orqaga</span>
+            </a>
+            {% if car.category_id == user.id or user.is_staff %}
+            <div class="nav-actions">
+                <a href="{% url 'update_car' car.pk %}" class="nav-link edit-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                    Tahrirlash
+                </a>
+                {% csrf_token %}
+                <a href="{% url 'car_delete' car.pk %}" class="nav-link delete-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <line x1="10" y1="11" x2="10" y2="17" />
+                        <line x1="14" y1="11" x2="14" y2="17" />
+                    </svg>
+                    O'chirish
+                </a>
             </div>
-        </div>
+            {% endif %}
+        </nav>
 
-        <button type="submit"><a href="{% url 'update_car' car.pk %}"> UPDATE </a></button>
-        <button type="submit"><a href="{% url 'car_delete' car.pk %}"> DELETE </a></button>
+        <!-- Main Card -->
+        <main class="glass-card detail-wrapper">
 
+            <!-- Left: Image Section -->
+            <div class="image-section">
+                {% if car.image %}
+                <img src="{{ car.image.url }}" alt="{{ car.model }}" class="car-image">
+                {% else %}
+                <div class="image-placeholder">
+                    <div class="icon-car">🚗</div>
+                    <p>Rasm yuklanmagan</p>
+                </div>
+                {% endif %}
 
+                <!-- Floating Price Tag -->
+                <div class="price-tag">
+                    <span class="currency">$</span>
+                    <span class="amount">{{ car.price }}</span>
+                </div>
+            </div>
 
-        
-    
+            <!-- Right: Info Section -->
+            <div class="info-section">
+
+                <div class="header-info">
+                    {% if car.category %}
+                    <div class="brand-badge">{{ car.category.brand }}</div>
+                    {% endif %}
+                    <h1 class="car-title">{{ car.model }}</h1>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon year-icon">📅</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Ishlab chiqarilgan</span>
+                            <span class="stat-value">{{ car.year }} <small>yil</small></span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon color-icon">🎨</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Rangi</span>
+                            <span class="stat-value" style="display: flex; align-items: center; gap: 8px;">
+                                {% if car.color %}
+                                <span class="color-dot" style="background-color: {{ car.color }};"></span>
+                                {% endif %}
+                                {{ car.color }}
+                            </span>
+                        </div>
+                    </div>
+
+                    {% if car.category %}
+                    <div class="stat-card">
+                        <div class="stat-icon brand-icon">🏢</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Brend</span>
+                            <span class="stat-value">{{ car.category.brand }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if car.category.location %}
+                    <div class="stat-card">
+                        <div class="stat-icon location-icon">📍</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Joylashuv</span>
+                            <span class="stat-value">{{ car.category.location }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if car.description %}
+                <div class="description-section">
+                    <h3 class="section-title">Avtomobil haqida</h3>
+                    <p class="description-text">{{ car.description | linebreaks }}</p>
+                </div>
+                {% endif %}
+
+                <div class="action-footer">
+                    <button class="btn-primary" onclick="window.history.back()">
+                        <span>Orqaga qaytish</span>
+                    </button>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
 </body>
+
 </html>

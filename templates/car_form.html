@@ -1,21 +1,161 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> {{ title }} </title>
+    <title>Avtomobil qo'shish</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
 </head>
+
 <body>
 
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
+    <!-- Background decorative elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
 
-        <button type="submit"> SAVE </button>
-        <button type="reset"> BACK </button>
-    </form>
+    <div class="page-container">
 
+        <!-- Navigation -->
+        <nav class="top-nav">
+            <div class="logo">
+                <a href="{% url 'home' %}">AutoService</a>
+            </div>
 
-    
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-link">
+                    Bosh sahifa
+                </a>
+            </div>
+        </nav>
+
+        <div class="form-wrapper">
+            <div class="card card-large">
+
+                <!-- Header -->
+
+                <div class="card-header">
+                    <div class="logo-box">🚗</div>
+                    {% if user.is_authenticated %}
+                    <h1>{% if 'Update' in title %}Tahrirlash{% else %}Avtomobil qo'shish{% endif %}</h1>
+                    <p>{% if 'Update' in title %}Ma'lumotlarni o'zgartiring{% else %}Barcha ma'lumotlarni to'ldiring{%
+                        endif %}</p>
+                    {% endif %}
+                </div>
+
+                <!-- Form -->
+                <form method="post" enctype="multipart/form-data" id="carForm" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-grid">
+                        <!-- Model -->
+                        <div class="field" id="field-model">
+                            <label for="model">Model</label>
+                            <div class="input-box">
+                                <span class="icon">🚘</span>
+                                <input type="text" id="model" name="model" placeholder="masalan: Malibu, Nexia 3"
+                                    autocomplete="off" data-required="true" value="{{ form.model.value|default:'' }}">
+                            </div>
+                            <span class="err-msg">Model kiritish majburiy</span>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="field" id="field-price">
+                            <label for="price">Narx ($)</label>
+                            <div class="input-box">
+                                <span class="icon">💵</span>
+                                <input type="number" id="price" name="price" placeholder="masalan: 12000" min="0"
+                                    autocomplete="off" data-required="true" value="{{ form.price.value|default:'' }}">
+                            </div>
+                            <span class="err-msg">Narxni kiriting</span>
+                        </div>
+
+                        <!-- Color -->
+                        <div class="field" id="field-color">
+                            <label for="color">Rang</label>
+                            <div class="input-box color-row">
+                                <span class="icon">🎨</span>
+                                <input type="text" id="color" name="color" placeholder="masalan: Qora, Oq, Kumush"
+                                    autocomplete="off" data-required="true" value="{{ form.color.value|default:'' }}">
+                                <input type="color" id="colorPicker" name="color_hex" value="#4f46e5">
+                                <span class="color-swatch" id="colorSwatch"></span>
+                            </div>
+                            <span class="err-msg">Rang kiritish majburiy</span>
+                        </div>
+
+                        <!-- Year -->
+                        <div class="field" id="field-year">
+                            <label for="year">Ishlab chiqarilgan yil</label>
+                            <div class="input-box">
+                                <span class="icon">📅</span>
+                                <input type="number" id="year" name="year" placeholder="masalan: 2021" min="1900"
+                                    max="2100" autocomplete="off" data-required="true"
+                                    value="{{ form.year.value|default:'' }}">
+                            </div>
+                            <span class="err-msg">Yilni to'g'ri kiriting</span>
+                        </div>
+
+                        
+
+                        <!-- Image Upload -->
+                        <div class="field field-full">
+                            <label>Rasm</label>
+                            <div class="upload-box" id="uploadBox">
+                                <input type="file" id="imageFile" name="image" accept="image/*" class="file-input">
+                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                    <div class="upload-icon-wrap">📷</div>
+                                    <p>Rasm yuklash uchun bosing</p>
+                                    <small>yoki shu yerga tashlang</small>
+                                </div>
+                                <div class="upload-preview" id="uploadPreview" {% if form.instance.image
+                                    %}style="display: block;" {% endif %}>
+                                    <img id="previewImg"
+                                        src="{% if form.instance.image %}{{ form.instance.image.url }}{% endif %}"
+                                        alt="preview">
+                                    <button type="button" class="remove-btn" id="removeBtn">✕</button>
+                                </div>
+                                {% if form.instance.image %}
+                                <style>
+                                    #uploadPlaceholder {
+                                        display: none;
+                                    }
+                                </style>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="field field-full">
+                            <label for="description">Tavsif</label>
+                            <div class="input-box textarea-box">
+                                <span class="icon top-icon">📝</span>
+                                <textarea id="description" name="description"
+                                    placeholder="Avtomobil haqida qo'shimcha ma'lumot..."
+                                    rows="3">{{ form.description.value|default:'' }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span id="btnText">Saqlash &nbsp;→</span>
+                        <span class="spinner" id="spinner"></span>
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/forms.js' %}"></script>
 </body>
+
 </html>

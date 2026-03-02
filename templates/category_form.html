@@ -1,21 +1,90 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Kategoriya qo'shish</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
 </head>
+
 <body>
 
+    <!-- Background decorative elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
 
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
+    <div class="page-container">
 
-        {{ form.as_p }}
+        <!-- Navigation -->
+        <nav class="top-nav">
+            <div class="logo">
+                <a href="{% url 'home' %}">AutoService</a>
+            </div>
 
-        <button type="submit"> SAVE </button>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-link">
+                    Bosh sahifa
+                </a>
+            </div>
+        </nav>
 
-    </form>
-    
+        <div class="form-wrapper">
+            <div class="card">
+
+                <!-- Header -->
+                <div class="card-header">
+                    <div class="logo-box">🏷️</div>
+                    <h1>Kategoriya qo'shish</h1>
+                    <p>Yangi kategoriya ma'lumotlari</p>
+                </div>
+
+                <!-- Form -->
+                <form method="post" enctype="multipart/form-data" id="carForm" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Brand -->
+                    <div class="field" id="field-brand">
+                        <label for="brand">Brand (Brend)</label>
+                        <div class="input-box">
+                            <span class="icon">🏢</span>
+                            <input type="text" id="brand" name="brand" placeholder="masalan: Toyota, BMW, Chevrolet"
+                                autocomplete="off" data-required="true">
+                        </div>
+                        <span class="err-msg">Brand kiritish majburiy</span>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="field" id="field-location">
+                        <label for="location">Joylashuv (Location)</label>
+                        <div class="input-box">
+                            <span class="icon">📍</span>
+                            <input type="text" id="location" name="location" placeholder="masalan: Toshkent, Samarqand"
+                                autocomplete="off" data-required="true">
+                        </div>
+                        <span class="err-msg">Joylashuv kiritish majburiy</span>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span class="btn-label">Saqlash &nbsp;→</span>
+                        <span class="spinner"></span>
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/forms.js' %}"></script>
 </body>
+
 </html>

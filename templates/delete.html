@@ -1,48 +1,108 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> {{ title }} </title>
+    <title>{{ title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
 </head>
+
 <body>
 
-    <form method="post" enctype="multipart/form-data">
-        {% if category %}
-        {% csrf_token %}
+    <!-- Background decorative elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
 
-            <h1>
-                <i>
-                    {{ category.brand }} ni o'chirmoqchimisiz
-                </i>
-            </h1>
+    <div class="page-container">
 
-            <a href="{% url 'home' %}"> BACK </a>
+        <!-- Navigation -->
+        <nav class="top-nav">
+            <div class="logo">
+                <a href="{% url 'home' %}">AutoService</a>
+            </div>
 
-            <button type="submit">
-                DELETE
-            </button>
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-link">
+                    Bosh sahifa
+                </a>
+            </div>
+        </nav>
 
-        {% elif car %}
-        {% csrf_token %}
+        <div class="form-wrapper">
+            <div class="card">
 
-            <h1>
-                <i>
-                    {{ car.model }} ni o'chirmoqchimisiz
-                </i>
-            </h1>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
 
-            <a href="{% url 'car_detail' car.pk %}"> BACK </a>
+                    {% if category %}
+                    <!-- Header -->
+                    <div class="card-header">
+                        <div class="logo-box">🗑️</div>
+                        <h1 class="delete-title">O'chirishni tasdiqlang</h1>
+                        <p class="delete-subtitle">
+                            <strong>{{ category.brand }}</strong> kategoriyasini
+                            rostdan ham o'chirmoqchimisiz?
+                        </p>
+                    </div>
 
-            <button type="submit">
-                DELETE
-            </button>
+                    <!-- Warning -->
+                    <div class="delete-warning">
+                        ⚠️ Bu amalni qaytarib bo'lmaydi!
+                    </div>
 
-            
+                    <!-- Actions -->
+                    <div class="delete-actions">
+                        <a href="{% url 'home' %}" class="btn-back-link">
+                            ← Orqaga
+                        </a>
+                        <button type="submit" class="btn-delete">
+                            🗑️ O'chirish
+                        </button>
+                    </div>
 
-        {% endif %}
+                    {% elif car %}
 
-    </form>
-    
+                    <!-- Header -->
+                    <div class="card-header">
+                        <div class="logo-box">🚗</div>
+                        <h1 class="delete-title">O'chirishni tasdiqlang</h1>
+                        <p class="delete-subtitle">
+                            <strong>{{ car.model }}</strong> avtomobilini
+                            rostdan ham o'chirmoqchimisiz?
+                        </p>
+                    </div>
+
+                    <!-- Warning -->
+                    <div class="delete-warning">
+                        ⚠️ Bu amalni qaytarib bo'lmaydi!
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="delete-actions">
+                        <a href="{% url 'car_detail' car.pk %}" class="btn-back-link">
+                            ← Orqaga
+                        </a>
+                        <button type="submit" class="btn-delete">
+                            🗑️ O'chirish
+                        </button>
+                    </div>
+
+                    {% endif %}
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
 </body>
+
 </html>
